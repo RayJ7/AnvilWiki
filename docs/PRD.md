@@ -1,6 +1,8 @@
 # AnvilWiki 产品需求文档（PRD）
 
-> **版本**：v1.0
+> v1.1 发布模型覆盖下文的历史换皮实现：`site-manifest.json` 是站点发布真相源；UI 文案可回退英文，但缺少真实译文时不再生成本地化文章 URL。批量流程见 [`docs/batch-publishing.md`](./batch-publishing.md)。
+
+> **版本**：v1.1
 > **日期**：2026-08-12
 > **状态**：已发布（demo 站 anvilwiki.pages.dev 上线，Lighthouse 全 100，CI 全绿）
 > **维护者**：AnvilWiki 开源项目
@@ -1688,6 +1690,7 @@ PUBLIC_GA_ID=
 | 2026-08-12 | v0.2 | MVP 全部实现（MVP-0 至 MVP-5 + P0-P3）；更新待验证清单状态 |
 | 2026-08-12 | v0.3 | SEO 章节更新：补充 2026 Google 网站布局/架构原则（§8.6）、Schema 状态（§8.7）、FAQ rich results 废弃说明、INP 阈值修正为 ≤ 200ms |
 | 2026-08-12 | v1.0 | demo 站 `anvilwiki.pages.dev` 上线；Lighthouse 全 100；v1.2 Pagefind 搜索 + v1.5 Astro Image + v2.0 换皮 CLI 全部实现；完整日语翻译；SEO 修复（hreflang / og:image / prefetch / breadcrumb / security headers） |
+| 2026-08-12 | v1.1 | Manifest 驱动发布；来源/素材/旧词校验；按需求语言；仅真实译文生成 URL；一键 release check。 |
 
 ---
 

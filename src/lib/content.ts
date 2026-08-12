@@ -8,13 +8,15 @@
  */
 
 export {
-  getEntryWithFallback,
+  getPublishedEntry,
   getEntriesByCategory,
   getAllEntriesByCategory,
   localesForEntry,
   getRecentEntries,
   getRelatedEntries,
   parseEntryId,
+  isPublishedEntry,
+  getPublishedContentPages,
   type WikiEntry,
   type ResolvedEntry,
 } from '~/i18n/content';

@@ -12,6 +12,8 @@
  */
 import '~/styles/globals.css';
 import { site, siteUrl } from '~/config/site';
+import { siteManifest } from '~/config/manifest';
+import { defaultLocale } from '~/i18n/routing';
 import { organizationJsonLd } from '~/lib/seo';
 import JsonLd from '~/components/seo/JsonLd.astro';
 
@@ -45,6 +47,11 @@ const orgJsonLd = organizationJsonLd();
 // Optional analytics / verification (env-var gated — empty = not injected).
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
+const theme = siteManifest.site.theme;
+const defaultAlternate = alternates.find((alternate) => alternate.hreflang === defaultLocale)?.href;
+const [lightHue, lightSaturation] = theme.light.navTheme.split(/\s+/);
+const [darkHue, darkSaturation] = theme.dark.navTheme.split(/\s+/);
+const themeCss = `:root{--nav-theme:${theme.light.navTheme};--nav-theme-light:${theme.light.navThemeLight};--nav-theme-h:${lightHue};--nav-theme-s:${lightSaturation}}.dark{--nav-theme:${theme.dark.navTheme};--nav-theme-light:${theme.dark.navThemeLight};--nav-theme-h:${darkHue};--nav-theme-s:${darkSaturation}}`;
 ---
 
 <!doctype html>
@@ -56,6 +63,7 @@ const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION as string | unde
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="generator" content={Astro.generator} />
+    <style is:inline set:html={themeCss}></style>
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -66,7 +74,7 @@ const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION as string | unde
     <link
       rel="alternate"
       hreflang="x-default"
-      href={`${siteUrl}${Astro.url.pathname.replace(/^\/(en|ja)/, '')}`}
+      href={defaultAlternate ?? new URL(Astro.url.pathname, siteUrl).href}
     />
 
     {/* Open Graph */}
@@ -87,7 +95,7 @@ const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION as string | unde
     <meta name="twitter:image" content={image} />
 
     {/* Theme color (browser chrome) */}
-    <meta name="theme-color" content="hsl(var(--nav-theme))" />
+    <meta name="theme-color" content={`hsl(${theme.light.navTheme})`} />
 
     {/* Google Search Console verification (optional) */}
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}

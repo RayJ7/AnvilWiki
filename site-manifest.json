@@ -1,0 +1,83 @@
+{
+  "$schema": "./site-manifest.schema.json",
+  "manifestVersion": 1,
+  "templateVersion": "1.1.0",
+  "mode": "template-demo",
+  "site": {
+    "id": "anvil-quest",
+    "name": "Anvil Quest Wiki",
+    "shortName": "AQ Wiki",
+    "gameName": "Anvil Quest",
+    "aliases": [],
+    "description": "Complete Anvil Quest wiki with boss guides, tier lists, codes, item locations, and beginner tips. Updated daily by the community.",
+    "domain": "anvilwiki.pages.dev",
+    "tagline": "Your forge for everything Anvil Quest",
+    "legalNotice": "Anvil Quest Wiki is a fan-made community site. Not affiliated with or endorsed by the game developer.",
+    "defaultLocale": "en",
+    "locales": [
+      { "code": "en", "label": "English", "publishState": "published" },
+      { "code": "ja", "label": "日本語", "publishState": "published" }
+    ],
+    "social": {
+      "official": "https://example.com/anvil-quest",
+      "discord": "https://discord.gg/example",
+      "youtube": "https://youtube.com/@example",
+      "twitter": "https://twitter.com/example",
+      "reddit": "https://reddit.com/r/anvilquest"
+    },
+    "game": {
+      "platform": "Roblox",
+      "developer": "Forge Studios",
+      "genre": "Fantasy RPG",
+      "releaseDate": "2026-01-15"
+    },
+    "ogImage": { "width": 1200, "height": 630 },
+    "theme": {
+      "defaultMode": "system",
+      "light": { "navTheme": "22 90% 52%", "navThemeLight": "22 90% 62%" },
+      "dark": { "navTheme": "22 85% 48%", "navThemeLight": "22 85% 58%" }
+    }
+  },
+  "categories": [
+    { "key": "bosses", "path": "/bosses", "icon": "lucide:swords", "order": 1, "publishState": "published" },
+    { "key": "guides", "path": "/guides", "icon": "lucide:book-open", "order": 2, "publishState": "published" },
+    { "key": "items", "path": "/items", "icon": "lucide:package", "order": 3, "publishState": "published" },
+    { "key": "codes", "path": "/codes", "icon": "lucide:gift", "order": 4, "publishState": "published" }
+  ],
+  "staticPages": [
+    { "key": "home", "path": "/", "localized": true, "publishState": "published" },
+    { "key": "faq", "path": "/faq", "localized": true, "publishState": "published" },
+    { "key": "about", "path": "/about", "localized": true, "publishState": "published" },
+    { "key": "privacy-policy", "path": "/privacy-policy", "localized": true, "publishState": "published" },
+    { "key": "terms-of-service", "path": "/terms-of-service", "localized": true, "publishState": "published" },
+    { "key": "copyright", "path": "/copyright", "localized": true, "publishState": "published" }
+  ],
+  "sourcePacks": [
+    {
+      "id": "demo-gameplay-pack",
+      "evidenceState": "template-demo",
+      "checkedAt": "2026-08-12",
+      "sources": [
+        {
+          "type": "template-demo",
+          "url": "https://example.com/anvil-quest",
+          "purpose": "Fictional data used only to demonstrate the template structure"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    { "id": "gelum-cover", "file": "src/assets/covers/gelum-cover.png", "source": "AnvilWiki template", "subject": "Gelum boss", "intentMatch": "boss strategy", "rightsState": "template-owned-demo", "duplicateGroup": "gelum" },
+    { "id": "pyra-cover", "file": "src/assets/covers/pyra-cover.png", "source": "AnvilWiki template", "subject": "Pyra boss", "intentMatch": "boss strategy", "rightsState": "template-owned-demo", "duplicateGroup": "pyra" },
+    { "id": "beginner-guide-cover", "file": "src/assets/covers/beginner-guide-cover.png", "source": "AnvilWiki template", "subject": "beginner progression", "intentMatch": "beginner guide", "rightsState": "template-owned-demo", "duplicateGroup": "beginner-guide" },
+    { "id": "weapon-tier-list-cover", "file": "src/assets/covers/weapon-tier-list-cover.png", "source": "AnvilWiki template", "subject": "weapons", "intentMatch": "weapon tier list", "rightsState": "template-owned-demo", "duplicateGroup": "weapon-tier-list" }
+  ],
+  "pages": [
+    { "locale": "en", "category": "bosses", "slug": "gelum", "intentId": "gelum-boss-guide", "sourcePackId": "demo-gameplay-pack", "heroAssetId": "gelum-cover", "contentFile": "src/content/wiki/en/bosses/gelum.mdx", "publishState": "published" },
+    { "locale": "ja", "category": "bosses", "slug": "gelum", "intentId": "gelum-boss-guide", "sourcePackId": "demo-gameplay-pack", "heroAssetId": "gelum-cover", "contentFile": "src/content/wiki/ja/bosses/gelum.mdx", "publishState": "published" },
+    { "locale": "en", "category": "bosses", "slug": "pyra", "intentId": "pyra-boss-guide", "sourcePackId": "demo-gameplay-pack", "heroAssetId": "pyra-cover", "contentFile": "src/content/wiki/en/bosses/pyra.mdx", "publishState": "published" },
+    { "locale": "en", "category": "guides", "slug": "beginner-guide", "intentId": "anvil-quest-beginner-guide", "sourcePackId": "demo-gameplay-pack", "heroAssetId": "beginner-guide-cover", "contentFile": "src/content/wiki/en/guides/beginner-guide.mdx", "publishState": "published" },
+    { "locale": "en", "category": "guides", "slug": "weapon-tier-list", "intentId": "anvil-quest-weapon-tier-list", "sourcePackId": "demo-gameplay-pack", "heroAssetId": "weapon-tier-list-cover", "contentFile": "src/content/wiki/en/guides/weapon-tier-list.mdx", "publishState": "published" }
+  ],
+  "quality": { "forbiddenRuntimeTerms": [] }
+}

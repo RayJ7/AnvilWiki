@@ -6,8 +6,9 @@
  * the surrounding chrome (nav, footer, theme) respects the current locale.
  */
 import LocaleLayout from './LocaleLayout.astro';
-import { type Locale, defaultLocale } from '~/i18n/routing';
+import { locales, type Locale } from '~/i18n/routing';
 import { site } from '~/config/site';
+import { languageAlternates, localizePath } from '~/lib/url';
 
 interface Props {
   locale: Locale;
@@ -17,9 +18,11 @@ interface Props {
   lastUpdated?: string;
 }
 const { locale, title, description = `${title} for ${site.name}.`, lastUpdated } = Astro.props;
+const basePath = Astro.url.pathname.replace(new RegExp(`^/${locale}(?:/|$)`), '/');
+const alternates = languageAlternates((targetLocale) => localizePath(basePath, targetLocale), locales);
 ---
 
-<LocaleLayout locale={locale} title={title} description={description}>
+<LocaleLayout locale={locale} title={title} description={description} alternates={alternates}>
   <article class="mx-auto max-w-3xl">
     <h1 class="text-3xl font-extrabold tracking-tight md:text-4xl">{title}</h1>
     {lastUpdated && <p class="mt-2 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>}

@@ -12,7 +12,9 @@ import { homeUrl, languageAlternates } from '~/lib/url';
 
 export function getStaticPaths() {
   // Only generate paths for non-default locales — default is at /.
-  return [{ params: { locale: 'ja' } }].filter((p) => p.params.locale !== defaultLocale);
+  return locales
+    .filter((locale) => locale !== defaultLocale)
+    .map((locale) => ({ params: { locale } }));
 }
 
 const { locale } = Astro.params;

@@ -6,7 +6,7 @@
 import { Icon } from 'astro-icon/components';
 import { NAVIGATION_CONFIG } from '~/config/navigation';
 import { site } from '~/config/site';
-import { type Locale, defaultLocale } from '~/i18n/routing';
+import { locales, type Locale } from '~/i18n/routing';
 import { getUi } from '~/i18n/ui';
 import { localizePath } from '~/lib/url';
 import ThemeToggle from './ThemeToggle.astro';
@@ -16,16 +16,23 @@ import SearchButton from './SearchButton.astro';
 interface Props {
   locale: Locale;
   currentPath: string;
+  alternates?: Array<{ hreflang: string; href: string }>;
 }
-const { locale, currentPath } = Astro.props;
+const { locale, currentPath, alternates = [] } = Astro.props;
 const ui = getUi(locale);
 const nav: Record<string, string> = ui.nav as Record<string, string>;
 
-const samePagePathFor = (loc: Locale) => {
-  // Strip existing locale prefix, then prepend the new one.
-  const stripped = currentPath.replace(/^\/(ja)(\/|$)/, '/') || '/';
-  return localizePath(stripped, loc);
-};
+const localePattern = locales.map((value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+const stripped = currentPath.replace(new RegExp(`^/(${localePattern})(/|$)`), '/') || '/';
+const languageLinks = alternates.length > 0
+  ? alternates.map((alternate) => ({
+      locale: alternate.hreflang,
+      path: new URL(alternate.href).pathname,
+    }))
+  : locales.map((targetLocale) => ({
+      locale: targetLocale,
+      path: localizePath(stripped, targetLocale),
+    }));
 ---
 
 <header class="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur">
@@ -67,7 +74,7 @@ const samePagePathFor = (loc: Locale) => {
     <div class="ml-auto flex items-center gap-1">
       <SearchButton locale={locale} />
       <ThemeToggle />
-      <LanguageSwitcher locale={locale} pathFor={samePagePathFor} />
+      <LanguageSwitcher locale={locale} links={languageLinks} />
 
       {/* Mobile menu */}
       <details class="relative md:hidden">

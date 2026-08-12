@@ -31,12 +31,7 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    sitemap({
-      i18n: {
-        defaultLocale,
-        locales: Object.fromEntries(locales.map((l) => [l, l])),
-      },
-    }),
+    sitemap(),
     tailwind({ applyBaseStyles: false }),
     icon(),
   ],

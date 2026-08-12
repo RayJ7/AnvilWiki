@@ -45,10 +45,10 @@ AnvilWiki 是一个**游戏 wiki 站点模板**——用来快速搭建围绕某
 - ⚡ **极快**：Astro 零 JS 优先，Lighthouse 全 100（Performance / Accessibility / Best Practices / SEO）
 - 🌐 **Cloudflare 原生**：纯静态输出，零适配器，免费无限带宽
 - 🎨 **JSON 驱动首页**：模块化布局，换游戏只改 JSON 不改组件
-- 🌍 **多语言开箱即用**：英文无前缀（SEO 最优），其他语言带前缀，缺失内容自动 fallback 英文
+- 🌍 **多语言按需求发布**：语言数量由 Manifest 决定；只有真实译文才生成本地化文章 URL
 - 🔍 **SEO 工程化**：sitemap / JSON-LD / hreflang / robots 全部代码自动生成
 - 🎯 **广告就绪**：内置 Adsterra iframe 隔离方案，填 key 即生效
-- 🔄 **换皮工程化**：4 阶段 7 Part 提示词流程，改配置不改框架
+- 🔄 **批量上站工程化**：一个 `site-manifest.json` 驱动站点信息、语言、分类、主题与发布页面
 - 🆓 **完全免费**：MIT 协议，Cloudflare Pages 免费部署
 - 📝 **类型安全**：Content Collections + Zod schema，构建时发现字段错误
 
@@ -66,7 +66,10 @@ pnpm install
 pnpm dev
 # 访问 http://localhost:4321
 
-# 4. 改配置层（site.ts / navigation.ts / globals.css）+ 替换内容层（src/content/ / locales/）
+# 4. 准备新站 Manifest、MDX、语言 JSON 和素材，再执行发布前检查
+pnpm init-site --manifest ./path/to/site-manifest.json --dry-run
+pnpm init-site --manifest ./path/to/site-manifest.json
+pnpm release-check
 
 # 5. 部署到 Cloudflare Pages
 #    cloudflare.com → Pages → Create a project → Connect to Git → 选仓库
@@ -82,6 +85,7 @@ pnpm dev
 | [docs/PRD.md](docs/PRD.md)                                     | ⭐ **完整产品设计文档**（架构、数据模型、模块设计、路线图） |
 | [docs/deployment.md](docs/deployment.md)                       | Cloudflare Pages 部署详细指南                               |
 | [docs/skinning.md](docs/skinning.md)                           | 换皮工作流（4 阶段 7 Part 提示词）                          |
+| [docs/batch-publishing.md](docs/batch-publishing.md)           | Manifest 驱动的批量上站流程与发布闸门                      |
 | [docs/content-format.md](docs/content-format.md)               | MDX 文章格式规范                                            |
 | [docs/seo.md](docs/seo.md)                                     | SEO 工程化说明                                              |
 | [docs/ads.md](docs/ads.md)                                     | Adsterra 广告接入指南                                       |
@@ -112,10 +116,10 @@ Built on **Astro + Cloudflare Pages**: pure static output, zero adapters, free u
 - ⚡ **Blazing fast**: Astro zero-JS by default, Lighthouse 4×100 (Performance / Accessibility / Best Practices / SEO)
 - 🌐 **Cloudflare native**: Pure static output, zero adapters, free unlimited bandwidth
 - 🎨 **JSON-driven homepage**: 8 modules, swap games by editing JSON only
-- 🌍 **i18n out of the box**: Default locale (English) has no prefix (SEO optimal), others prefixed, missing content falls back to English
+- 🌍 **Demand-led i18n**: Locale count comes from the manifest; localized article URLs exist only when translated MDX exists
 - 🔍 **SEO engineering**: sitemap / JSON-LD / hreflang / robots all auto-generated
 - 🎯 **Ads ready**: Built-in Adsterra iframe isolation, just plug in keys
-- 🔄 **Skinning workflow**: 4-phase 7-part prompt process, change config not framework
+- 🔄 **Batch publishing**: One manifest drives site metadata, locales, categories, theme, and published pages
 - 🆓 **Completely free**: MIT license, free Cloudflare Pages deployment
 - 📝 **Type-safe**: Content Collections + Zod schema, catch field errors at build time
 
@@ -133,9 +137,10 @@ pnpm install
 pnpm dev
 # Visit http://localhost:4321
 
-# 4. Edit config layer (site.ts / navigation.ts / globals.css) + replace content layer (src/content/ / locales/)
-#    Or run the interactive skinning CLI to automate Part 1-3:
-pnpm skin
+# 4. Add the new manifest, MDX, locale JSON, and assets; then run the release gate
+pnpm init-site --manifest ./path/to/site-manifest.json --dry-run
+pnpm init-site --manifest ./path/to/site-manifest.json
+pnpm release-check
 
 # 5. Deploy to Cloudflare Pages
 #    cloudflare.com → Pages → Create a project → Connect to Git → select repo
@@ -152,6 +157,6 @@ See [`docs/deployment.md`](docs/deployment.md) for detailed guide.
 
 > **Status**: ✅ Live demo at **[anvilwiki.pages.dev](https://anvilwiki.pages.dev/)** — Lighthouse 4×100, CI green, fully deployed.
 >
-> **Features shipped**: Pagefind offline search · Astro Image (WebP/srcset) · Skinning CLI (`pnpm skin`) · Full i18n (en/ja) · SEO (hreflang, JSON-LD, sitemap) · Security headers
+> **Features shipped**: Pagefind offline search · Astro Image (WebP/srcset) · Manifest-driven publishing · Demand-led i18n · SEO (hreflang, JSON-LD, sitemap) · Release validation
 >
 > 状态：✅ **[anvilwiki.pages.dev](https://anvilwiki.pages.dev/)** 已上线 — Lighthouse 全 100，CI 全绿。

@@ -15,7 +15,9 @@ import { localizePath, languageAlternates } from '~/lib/url';
 
 export function getStaticPaths() {
   // Only non-default locales — default is at /faq.
-  return [{ params: { locale: 'ja' } }].filter((p) => p.params.locale !== defaultLocale);
+  return locales
+    .filter((locale) => locale !== defaultLocale)
+    .map((locale) => ({ params: { locale } }));
 }
 
 const { locale: localeParam } = Astro.params;

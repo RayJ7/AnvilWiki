@@ -2,8 +2,8 @@
 /**
  * Article detail page.
  *
- * Behavior (PRD §9.3): single article falls back to English if locale version
- * missing — direct URL access never 404s.
+ * Routes exist only for localized MDX entries marked published in
+ * site-manifest.json.
  *
  * Renders:
  *   - H1 from entry.data.title (the MDX body must NOT contain an H1)
@@ -32,7 +32,7 @@ interface Props {
   alternates?: Array<{ hreflang: string; href: string }>;
 }
 const { locale, resolved, alternates = [] } = Astro.props;
-const { entry, servedLocale, isFallback } = resolved;
+const { entry } = resolved;
 const ui = getUi(locale);
 const nav = ui.nav as Record<string, string>;
 const shared = ui.shared as Record<string, string>;
@@ -109,14 +109,6 @@ const jsonLd = [
             <span class="inline-flex items-center gap-1">
               <Icon name="lucide:refresh-cw" class="h-3.5 w-3.5" />
               {shared.lastUpdated}: {entry.data.lastModified.toLocaleDateString(locale)}
-            </span>
-          )
-        }
-        {
-          isFallback && servedLocale !== locale && (
-            <span class="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5">
-              <Icon name="lucide:alert-circle" class="h-3 w-3" />
-              English fallback
             </span>
           )
         }

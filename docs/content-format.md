@@ -14,7 +14,7 @@ src/content/wiki/en/guides/beginner-guide.mdx  → /guides/beginner-guide
 src/content/wiki/ja/bosses/gelum.mdx           → /ja/bosses/gelum（日文版）
 ```
 
-> `category` 必须与 `src/config/navigation.ts` 的 `key` 一致。
+> `category` 必须与 `site-manifest.json` 中已发布分类的 `key` 一致，文章也必须登记在 Manifest 的 `pages` 中。
 
 ---
 
@@ -27,6 +27,12 @@ src/content/wiki/ja/bosses/gelum.mdx           → /ja/bosses/gelum（日文版�
 title: 'Gelum Boss Guide - Complete Strategy'
 description: 'Complete strategy guide for defeating Gelum, including attack patterns and weaknesses.'
 category: 'bosses'
+intentId: 'gelum-boss-guide'
+sourcePackId: 'gelum-source-pack'
+evidenceState: 'verified'
+checkedAt: 2026-08-12
+heroAssetId: 'gelum-cover'
+imageAlt: 'Gelum boss arena and attack pattern'
 date: 2026-08-11
 lastModified: 2026-08-12
 image: '/images/gelum-cover.jpg'
@@ -41,7 +47,13 @@ noindex: false
 | -------------- | -------- | ---- | ------------------------------------ | ---------------------------------------- |
 | `title`        | string   | ✅   | ≤ 80 字符                            | SEO title + H1（正文不写 H1）            |
 | `description`  | string   | ✅   | 40-165 字符                          | meta description + 文章副标题            |
-| `category`     | string   | ✅   | 必须在 `navigation.ts` 的 key 列表里 | 决定 URL 路径和列表页归属                |
+| `category`     | string   | ✅   | 必须在 Manifest 分类列表里           | 决定 URL 路径和列表页归属                |
+| `intentId`     | string   | ✅   | 与 Manifest 页面一致                 | 标识唯一搜索意图                         |
+| `sourcePackId` | string   | ✅   | 必须引用已登记来源包                  | 追踪页面证据                             |
+| `evidenceState`| string   | ✅   | verified/partial/pending/template-demo| 标记证据成熟度                           |
+| `checkedAt`    | date     | ✅   | ISO 格式                             | 记录最后核查时间                         |
+| `heroAssetId`  | string   | ✅   | 必须引用已登记素材                    | 绑定符合页面意图的主图                   |
+| `imageAlt`     | string   | ✅   | 5-160 字符                           | 图片可访问性与语义说明                   |
 | `date`         | date     | ✅   | ISO 格式（YYYY-MM-DD）               | 发布日期 + Article JSON-LD datePublished |
 | `lastModified` | date     | 可选 | ISO 格式                             | 最后修改日期（JSON-LD dateModified）     |
 | `image`        | string   | 可选 | 相对 `/public` 路径或绝对 URL        | 封面图（og:image，缺省用 hero）          |
@@ -54,7 +66,7 @@ noindex: false
 ---
 title: 'Guide' # ❌ 太短（虽然 ≥1 字符就过，但 SEO 不好）
 description: 'Short' # ❌ 少于 40 字符，build 失败
-category: 'unknown' # ❌ 不在 navigation.ts，路由 404
+category: 'unknown' # ❌ 不在 Manifest 分类列表，发布校验失败
 date: '上周二' # ❌ 不是 ISO 格式，Zod 解析失败
 ---
 ```
@@ -121,15 +133,15 @@ src/content/wiki/
 └── ja/bosses/gelum.mdx     → /ja/bosses/gelum
 ```
 
-### Fallback 行为
+### 本地化发布行为
 
 | 场景                                         | 行为                                                         |
 | -------------------------------------------- | ------------------------------------------------------------ |
 | 访问 `/ja/bosses/gelum` 且**有日文版**       | 显示日文                                                     |
-| 访问 `/ja/bosses/gelum` 但**无日文版**       | **自动回退英文**（不 404），页面显示 "English fallback" 标记 |
+| 访问 `/ja/bosses/gelum` 但**无日文版**       | 不生成该 URL；不要把英文正文标记成日文页面                   |
 | 访问 `/ja/bosses/`（列表页）且**无日文文章** | 显示空状态（**不回退英文**）                                 |
 
-> 这种不对称是设计决策：详情页保证 URL 可达（不 404），列表页保证准确性（不展示没有的内容）。
+> UI 文案缺 key 时仍可回退英文，但这不会创建任何文章 URL。
 
 ---
 

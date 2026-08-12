@@ -1,5 +1,7 @@
 # 换皮工作流
 
+> v1.1 起，批量上站以 [`site-manifest.json`](../site-manifest.json) 和 [`batch-publishing.md`](./batch-publishing.md) 为准。本文件保留旧版 4 阶段提示词作为内容准备参考；不要再直接修改 `site.ts`、`navigation.ts` 或 `routing.ts`。
+
 > 把 AnvilWiki 从 demo 站（虚构游戏 "Anvil Quest"）换成你的目标游戏站点。
 >
 > **换皮 = 改配置层（~5 个文件）+ 替换内容层（content/ 和 locales/）。框架层一行不动。**

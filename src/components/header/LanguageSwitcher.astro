@@ -1,17 +1,12 @@
 ---
-/**
- * Language switcher — a dropdown built with native <details> (zero JS).
- * Renders the current locale and links to the same page in other locales.
- */
 import { Icon } from 'astro-icon/components';
-import { locales, LOCALE_LABELS, defaultLocale, type Locale } from '~/i18n/routing';
+import { LOCALE_LABELS, type Locale } from '~/i18n/routing';
 
 interface Props {
   locale: Locale;
-  /** Function that returns the path for a given locale (same page, different lang). */
-  pathFor: (locale: Locale) => string;
+  links: Array<{ locale: Locale; path: string }>;
 }
-const { locale, pathFor } = Astro.props;
+const { locale, links } = Astro.props;
 ---
 
 <details class="relative">
@@ -24,15 +19,15 @@ const { locale, pathFor } = Astro.props;
   </summary>
   <div class="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-md border bg-card shadow-lg">
     {
-      locales.map((loc) => (
+      links.map((link) => (
         <a
-          href={pathFor(loc)}
+          href={link.path}
           class:list={[
             'block px-3 py-2 text-sm transition hover:bg-muted',
-            loc === locale && 'font-semibold text-nav',
+            link.locale === locale && 'font-semibold text-nav',
           ]}
         >
-          {LOCALE_LABELS[loc]}
+          {LOCALE_LABELS[link.locale]}
         </a>
       ))
     }
