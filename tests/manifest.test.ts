@@ -35,7 +35,7 @@ describe('site manifest publication contract', () => {
   });
 
   it('publishes the contact email and localized contact page', () => {
-    expect(manifest.site.contactEmail).toBe('wuzhihunj@gmail.com');
+    expect(manifest.site.contactEmail).toBe('wuzhihun_shen@outlook.com');
     expect(manifest.staticPages).toContainEqual({
       key: 'contact',
       path: '/contact',
