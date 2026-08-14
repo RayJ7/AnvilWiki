@@ -7,6 +7,7 @@ export interface SiteConfig {
   domain: string;
   tagline: string;
   legalNotice: string;
+  contactEmail: string;
   social: {
     official: string;
     discord?: string;
@@ -32,6 +33,7 @@ export const site: SiteConfig = {
   domain: siteManifest.site.domain,
   tagline: siteManifest.site.tagline,
   legalNotice: siteManifest.site.legalNotice,
+  contactEmail: siteManifest.site.contactEmail,
   social: siteManifest.site.social,
   game: {
     name: siteManifest.site.gameName,

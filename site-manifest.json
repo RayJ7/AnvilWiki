@@ -8,6 +8,7 @@
     "name": "Anvil Quest Wiki",
     "shortName": "AQ Wiki",
     "gameName": "Anvil Quest",
+    "contactEmail": "wuzhihunj@gmail.com",
     "aliases": [],
     "description": "Complete Anvil Quest wiki with boss guides, tier lists, codes, item locations, and beginner tips. Updated daily by the community.",
     "domain": "anvilwiki.pages.dev",
@@ -48,6 +49,7 @@
     { "key": "home", "path": "/", "localized": true, "publishState": "published" },
     { "key": "faq", "path": "/faq", "localized": true, "publishState": "published" },
     { "key": "about", "path": "/about", "localized": true, "publishState": "published" },
+    { "key": "contact", "path": "/contact", "localized": true, "publishState": "published" },
     { "key": "privacy-policy", "path": "/privacy-policy", "localized": true, "publishState": "published" },
     { "key": "terms-of-service", "path": "/terms-of-service", "localized": true, "publishState": "published" },
     { "key": "copyright", "path": "/copyright", "localized": true, "publishState": "published" }

@@ -80,6 +80,12 @@ if (!fs.existsSync(dist)) {
       if (fs.readFileSync(file, 'utf8').trim() === 'Not Found') {
         errors.push(`published static page rendered Not Found: ${url}`);
       }
+      if (
+        staticPage.key === 'contact' &&
+        !fs.readFileSync(file, 'utf8').includes(`mailto:${manifest.site.contactEmail}`)
+      ) {
+        errors.push(`contact page is missing the configured email: ${url}`);
+      }
     }
   }
 
@@ -90,6 +96,15 @@ if (!fs.existsSync(dist)) {
   for (const page of pages) {
     const url = `https://${manifest.site.domain}${pageUrl(page)}`;
     if (!sitemap.includes(url)) errors.push(`sitemap is missing published article: ${url}`);
+  }
+  for (const staticPage of manifest.staticPages.filter(
+    (page) => page.localized && page.publishState === 'published',
+  )) {
+    for (const locale of locales) {
+      const urlPath = localizedPath(staticPage.path, locale);
+      const url = `https://${manifest.site.domain}${urlPath}`;
+      if (!sitemap.includes(url)) errors.push(`sitemap is missing published static page: ${url}`);
+    }
   }
 }
 

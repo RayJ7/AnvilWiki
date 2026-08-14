@@ -258,6 +258,12 @@
       "secondary": "Discordに参加"
     }
   },
+  "contact": {
+    "title": "Anvil Quest Wikiへのお問い合わせ",
+    "description": "Anvil Quest Wikiへの訂正、フィードバック、著作権、その他このファンサイトに関するお問い合わせはこちらからご連絡ください。",
+    "intro": "訂正、フィードバック、著作権、その他サイトに関するお問い合わせは、以下のメールアドレスまでご連絡ください。",
+    "emailLabel": "メール"
+  },
   "footer": {
     "playGame": "Anvil Questをプレイ",
     "officialDiscord": "公式Discord",
@@ -266,6 +272,7 @@
     "officialReddit": "公式Reddit",
     "about": "概要",
     "faq": "よくある質問",
+    "contact": "お問い合わせ",
     "privacyPolicy": "プライバシーポリシー",
     "termsOfService": "利用規約",
     "copyright": "著作権",

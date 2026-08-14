@@ -33,4 +33,14 @@ describe('site manifest publication contract', () => {
     expect(page?.sourcePackId).toBe('demo-gameplay-pack');
     expect(manifest.mode).toBe('template-demo');
   });
+
+  it('publishes the contact email and localized contact page', () => {
+    expect(manifest.site.contactEmail).toBe('wuzhihunj@gmail.com');
+    expect(manifest.staticPages).toContainEqual({
+      key: 'contact',
+      path: '/contact',
+      localized: true,
+      publishState: 'published',
+    });
+  });
 });

@@ -1,0 +1,41 @@
+---
+import LocaleLayout from './LocaleLayout.astro';
+import { site } from '~/config/site';
+import { locales, type Locale } from '~/i18n/routing';
+import { getUi } from '~/i18n/ui';
+import { languageAlternates, localizePath } from '~/lib/url';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const contact = getUi(locale).contact;
+const alternates = languageAlternates(
+  (targetLocale) => localizePath('/contact', targetLocale),
+  locales,
+);
+---
+
+<LocaleLayout
+  locale={locale}
+  title={contact.title}
+  description={contact.description}
+  alternates={alternates}
+>
+  <article class="mx-auto max-w-3xl">
+    <h1 class="text-3xl font-extrabold tracking-tight md:text-4xl">{contact.title}</h1>
+    <p class="mt-6 text-lg leading-8 text-muted-foreground">{contact.intro}</p>
+    <div class="mt-8 rounded-xl border border-border bg-muted/30 p-6">
+      <p class="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        {contact.emailLabel}
+      </p>
+      <a
+        class="mt-2 inline-block break-all text-lg font-semibold text-nav underline-offset-4 hover:underline"
+        href={`mailto:${site.contactEmail}`}
+      >
+        {site.contactEmail}
+      </a>
+    </div>
+  </article>
+</LocaleLayout>

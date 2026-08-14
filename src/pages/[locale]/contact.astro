@@ -1,0 +1,22 @@
+---
+import ContactPage from '~/components/layout/ContactPage.astro';
+import { siteManifest } from '~/config/manifest';
+import { defaultLocale, isLocale, locales, type Locale } from '~/i18n/routing';
+
+export function getStaticPaths() {
+  const page = siteManifest.staticPages.find((item) => item.key === 'contact');
+  if (!page?.localized || page.publishState !== 'published') return [];
+
+  return locales
+    .filter((locale) => locale !== defaultLocale)
+    .map((locale) => ({ params: { locale } }));
+}
+
+const localeParam = Astro.params.locale;
+if (!isLocale(localeParam) || localeParam === defaultLocale) {
+  return new Response('Not Found', { status: 404 });
+}
+const locale: Locale = localeParam;
+---
+
+<ContactPage locale={locale} />

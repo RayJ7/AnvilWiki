@@ -276,6 +276,12 @@
       }
     }
   },
+  "contact": {
+    "title": "Contact Anvil Quest Wiki",
+    "description": "Contact Anvil Quest Wiki with corrections, feedback, copyright questions, or other inquiries about this fan-made community site.",
+    "intro": "For corrections, feedback, copyright questions, or other site-related inquiries, email us at:",
+    "emailLabel": "Email"
+  },
   "footer": {
     "playGame": "Play Anvil Quest",
     "officialDiscord": "Official Discord",
@@ -284,6 +290,7 @@
     "officialReddit": "Official Reddit",
     "about": "About",
     "faq": "FAQ",
+    "contact": "Contact",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "copyright": "Copyright",
